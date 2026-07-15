@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Seru - Edukasi Sampah Desa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .transition-all { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex min-h-screen relative overflow-x-hidden">
+
+    <button id="menuBtn" class="md:hidden fixed top-4 left-4 z-50 bg-emerald-600 text-white p-3 rounded-xl shadow-lg hover:bg-emerald-700 transition-all">
+        <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+    </button>
+
+    <aside id="sidebar" class="bg-slate-900 text-slate-200 w-72 min-h-screen p-6 flex flex-col justify-between fixed md:sticky top-0 z-40 -translate-x-full md:translate-x-0 transition-all shadow-2xl md:shadow-none">
+        <div>
+            <div class="flex items-center gap-3 mb-10 mt-8 md:mt-0">
+                <div class="bg-emerald-500 text-slate-900 p-2.5 rounded-xl font-bold flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-recycle text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-white text-base leading-tight">Desa Lestari</h1>
+                    <span class="text-xs text-emerald-400 font-medium tracking-wider">KKN Sampah Berkelanjutan</span>
+                </div>
+            </div>
+
+            <nav class="space-y-2">
+                <a href="index.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-all group">
+                    <i class="fa-solid fa-house text-lg w-6 text-slate-500 group-hover:text-emerald-400 transition-all"></i>
+                    <span>Beranda</span>
+                </a>
+                <a href="organik.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-all group">
+                    <i class="fa-solid fa-leaf text-lg w-6 text-slate-500 group-hover:text-emerald-400 transition-all"></i>
+                    <span>Sampah Organik</span>
+                </a>
+                <a href="anorganik.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-all group">
+                    <i class="fa-solid fa-box-open text-lg w-6 text-slate-500 group-hover:text-amber-400 transition-all"></i>
+                    <span>Sampah Anorganik</span>
+                </a>
+                <a href="kuis.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg shadow-emerald-600/10 transition-all">
+                    <i class="fa-solid fa-gamepad text-lg w-6"></i>
+                    <span>Kuis Seru</span>
+                </a>
+                <a href="kontak.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-all group">
+                    <i class="fa-solid fa-map-location-dot text-lg w-6 text-slate-500 group-hover:text-rose-400 transition-all"></i>
+                    <span>Lokasi & Kontak</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4 mt-6">
+            <p class="text-xs text-slate-500 text-center">© 2026 Tim KKN Desa</p>
+        </div>
+    </aside>
+
+    <div id="backdrop" class="bg-black/40 fixed inset-0 z-30 hidden md:hidden transition-all"></div>
+
+    <main class="flex-grow p-6 md:p-12 max-w-3xl mx-auto w-full mt-14 md:mt-0 flex flex-col justify-center">
+        
+        <div class="mb-8 text-center space-y-2">
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-widest">Asah Kemampuan Warga</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-gamepad text-sky-500"></i> Kuis Mini Pemilahan Sampah
+            </h2>
+            <p class="text-slate-500 text-sm">Jawab 5 pertanyaan pilihan ganda di bawah ini dengan tepat!</p>
+        </div>
+
+        <div class="bg-white border border-slate-100 rounded-3xl p-6 md:p-8 shadow-xl relative min-h-[350px] flex flex-col justify-between">
+            
+            <div id="quiz-area">
+                <div class="flex justify-between items-center mb-6">
+                    <span id="question-number" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pertanyaan 1 dari 5</span>
+                    <span id="score-live" class="text-xs bg-sky-50 text-sky-600 font-semibold px-3 py-1 rounded-full border border-sky-100">Skor: 0</span>
+                </div>
+                
+                <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-800 mb-6 leading-relaxed">
+                    Loading soal...
+                </h3>
+
+                <div id="options-container" class="space-y-3">
+                </div>
+            </div>
+
+            <div id="result-area" class="hidden text-center py-8 space-y-6">
+                <div class="w-24 h-24 bg-sky-50 text-sky-500 border border-sky-100 text-4xl rounded-full flex items-center justify-center mx-auto shadow-md">
+                    <i class="fa-solid fa-trophy animate-bounce"></i>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="text-2xl font-extrabold text-slate-800">Kuis Selesai!</h4>
+                    <p class="text-sm text-slate-500">Terima kasih sudah berpartisipasi menjaga kebersihan desa.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 p-6 rounded-2xl max-w-xs mx-auto">
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Skor Akhir Anda:</p>
+                    <p id="final-score" class="text-5xl font-black text-sky-600 mt-1">100</p>
+                </div>
+                <button onclick="restartQuiz()" class="bg-sky-500 hover:bg-sky-600 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-md shadow-sky-500/10 transition-all text-sm">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Ulangi Kuis
+                </button>
+            </div>
+
+            <div id="control-buttons" class="mt-6 flex justify-between items-center gap-4">
+
+                <button
+                    id="reset-current-btn"
+                    onclick="restartQuiz()"
+                    class="hidden items-center gap-2 text-slate-500 hover:text-rose-600 font-semibold text-xs transition-all">
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                    Mulai Ulang Kuis
+                </button>
+
+                <button
+                    id="next-btn"
+                    class="hidden items-center gap-2 ml-auto bg-slate-800 hover:bg-slate-900 text-white font-bold px-5 py-2.5 rounded-xl transition-all text-xs">
+                    Soal Berikutnya
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="mt-8 flex justify-between items-center border-t border-slate-200 pt-6">
+            <a href="anorganik.html" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-all">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Sampah Anorganik
+            </a>
+            <a href="kontak.html" class="inline-flex items-center gap-2 text-sm font-bold text-rose-600 hover:text-rose-700 transition-all">
+                Lanjut ke Lokasi & Kontak <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script>
+        const quizData = [
+            {
+                question: "Manakah di bawah ini yang tergolong ke dalam sampah organik (mudah membusuk)?",
+                options: ["Botol kaca", "Sisa buah dan sayur", "Bungkus mie instan", "Kaleng susu"],
+                answer: 1
+            },
+            {
+                question: "Butuh waktu berapa lama agar sebuah botol plastik anorganik hancur terurai secara alami di dalam tanah?",
+                options: ["1 - 2 minggu", "1 - 2 bulan", "Puluhan sampai ratusan tahun", "Hanya beberapa hari saja"],
+                answer: 2
+            },
+            {
+                question: "Cairan serbaguna hasil fermentasi dari gula, sisa kulit buah segar, dan air bersih disebut...",
+                options: ["Eco-Enzyme", "Pupuk Kompos", "Batu Bata Ecobrick", "Minyak Jelantah"],
+                answer: 0
+            },
+            {
+                question: "Jika bapak/ibu memiliki tumpukan kantong kresek lembut yang tidak terpakai, metode pemanfaatan apa yang paling cocok?",
+                options: ["Dibakar di pekarangan", "Dibuat menjadi Ecobrick dalam botol", "Dibuang langsung ke sungai", "Dibuat pupuk cair"],
+                answer: 1
+            },
+            {
+                question: "Membawa tas belanja kain sendiri saat berbelanja ke warung desa merupakan penerapan dari prinsip dasar...",
+                options: ["Recycle (Daur Ulang)", "Reuse (Gunakan Kembali)", "Reduce (Mengurangi Sampah)", "Rot (Membusukkan)"],
+                answer: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        const quizArea = document.getElementById('quiz-area');
+        const resultArea = document.getElementById('result-area');
+        const questionNumberEl = document.getElementById('question-number');
+        const scoreLiveEl = document.getElementById('score-live');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const resetCurrentBtn = document.getElementById('reset-current-btn');
+        const controlButtons = document.getElementById('control-buttons');
+
+        function loadQuestion() {
+            answered = false;
+
+            nextBtn.classList.add("hidden");
+            resetCurrentBtn.classList.add("hidden");
+
+            optionsContainer.innerHTML = "";
+
+            const currentQuestion = quizData[currentQuestionIndex];
+
+            questionNumberEl.innerText =
+                `Pertanyaan ${currentQuestionIndex + 1} dari ${quizData.length}`;
+
+            questionTextEl.innerText = currentQuestion.question;
+
+            currentQuestion.options.forEach((option, index) => {
+
+                const button = document.createElement("button");
+
+                button.innerHTML = option;
+
+                button.className =
+                "w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 font-medium transition-all text-sm flex justify-between items-center";
+
+                button.onclick = () => selectOption(index, button);
+
+                optionsContainer.appendChild(button);
+
+            });
+
+        }
+
+        function selectOption(selectedIndex, selectedButton) {
+
+            if (answered) return;
+
+            answered = true;
+
+            const currentQuestion = quizData[currentQuestionIndex];
+
+            const buttons = optionsContainer.querySelectorAll("button");
+
+            if (selectedIndex === currentQuestion.answer) {
+
+                score += 20;
+
+                scoreLiveEl.innerText = `Skor: ${score}`;
+
+                selectedButton.classList.remove(
+                    "border-slate-200",
+                    "hover:bg-slate-50"
+                );
+
+                selectedButton.classList.add(
+                    "bg-emerald-500",
+                    "border-emerald-600",
+                    "text-white"
+                );
+
+                selectedButton.innerHTML +=
+                    '<i class="fa-solid fa-circle-check"></i>';
+
+            } else {
+
+                selectedButton.classList.remove(
+                    "border-slate-200",
+                    "hover:bg-slate-50"
+                );
+
+                selectedButton.classList.add(
+                    "bg-rose-500",
+                    "border-rose-600",
+                    "text-white"
+                );
+
+                selectedButton.innerHTML +=
+                    '<i class="fa-solid fa-circle-xmark"></i>';
+
+                buttons[currentQuestion.answer].classList.remove(
+                    "border-slate-200",
+                    "hover:bg-slate-50"
+                );
+
+                buttons[currentQuestion.answer].classList.add(
+                    "bg-emerald-500",
+                    "border-emerald-600",
+                    "text-white"
+                );
+
+                buttons[currentQuestion.answer].innerHTML +=
+                    '<i class="fa-solid fa-circle-check"></i>';
+            }
+
+            buttons.forEach(btn => {
+
+                btn.disabled = true;
+
+                btn.classList.remove("hover:bg-slate-50");
+
+            });
+
+            // Tombol SELALU muncul
+            nextBtn.classList.remove("hidden");
+            nextBtn.classList.add("flex");
+
+            resetCurrentBtn.classList.remove("hidden");
+            resetCurrentBtn.classList.add("flex");
+
+            if (currentQuestionIndex === quizData.length - 1) {
+
+                nextBtn.innerHTML =
+                    'Lihat Hasil Skor <i class="fa-solid fa-trophy"></i>';
+
+            } else {
+
+                nextBtn.innerHTML =
+                    'Soal Berikutnya <i class="fa-solid fa-arrow-right"></i>';
+
+            }
+
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if(currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                quizArea.style.display = 'none';
+                controlButtons.style.display = 'none'; 
+                resultArea.classList.remove('hidden');
+                document.getElementById('final-score').innerText = score;
+            }
+        });
+
+        function restartQuiz() {
+
+            currentQuestionIndex = 0;
+            score = 0;
+
+            scoreLiveEl.innerText = "Skor: 0";
+
+            resultArea.classList.add("hidden");
+
+            quizArea.style.display = "block";
+
+            controlButtons.style.display = "flex";
+
+            nextBtn.innerHTML =
+                'Soal Berikutnya <i class="fa-solid fa-arrow-right"></i>';
+
+            loadQuestion();
+
+        }
+
+        window.addEventListener('DOMContentLoaded', loadQuestion);
+
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('backdrop');
+        const menuIcon = document.getElementById('menuIcon');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                menuIcon.className = "fa-solid fa-bars text-xl";
+            } else {
+                menuIcon.className = "fa-solid fa-xmark text-xl";
+            }
+        }
+        menuBtn.addEventListener('click', toggleSidebar);
+        backdrop.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+</html>

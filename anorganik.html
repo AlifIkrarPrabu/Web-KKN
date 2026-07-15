@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sampah Anorganik - Edukasi Sampah Desa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .transition-all { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex min-h-screen relative overflow-x-hidden">
+
+    <!-- TOMBOL HAMBURGER (Untuk HP) -->
+    <button id="menuBtn" class="md:hidden fixed top-4 left-4 z-50 bg-emerald-600 text-white p-3 rounded-xl shadow-lg hover:bg-emerald-700 transition-all">
+        <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+    </button>
+
+    <!-- SIDEBAR (Menu Samping) -->
+    <aside id="sidebar" class="bg-slate-900 text-slate-200 w-72 min-h-screen p-6 flex flex-col justify-between fixed md:sticky top-0 z-40 -translate-x-full md:translate-x-0 transition-all shadow-2xl md:shadow-none">
+        <div>
+            <!-- Logo / Judul Proker -->
+            <div class="flex items-center gap-3 mb-10 mt-8 md:mt-0">
+                <div class="bg-emerald-500 text-slate-900 p-2.5 rounded-xl font-bold flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-recycle text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-white text-base leading-tight">Desa Lestari</h1>
+                    <span class="text-xs text-emerald-400 font-medium tracking-wider">KKN Sampah Berkelanjutan</span>
+                </div>
+            </div>
+
+            <!-- Menu Navigasi -->
+            <nav class="space-y-2">
+                <!-- Menu Beranda -->
+                <a href="index.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-all group">
+                    <i class="fa-solid fa-house text-lg w-6 text-slate-500 group-hover:text-emerald-400 transition-all"></i>
+                    <span>Beranda</span>
+                </a>
+                <!-- Menu Sampah Organik -->
+                <a href="organik.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-all group">
+                    <i class="fa-solid fa-leaf text-lg w-6 text-slate-500 group-hover:text-emerald-400 transition-all"></i>
+                    <span>Sampah Organik</span>
+                </a>
+                <!-- Menu Sampah Anorganik (Aktif) -->
+                <a href="anorganik.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg shadow-emerald-600/10 transition-all">
+                    <i class="fa-solid fa-box-open text-lg w-6"></i>
+                    <span>Sampah Anorganik</span>
+                </a>
+                <!-- Menu Kuis -->
+                <a href="kuis.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-all group">
+                    <i class="fa-solid fa-gamepad text-lg w-6 text-slate-500 group-hover:text-sky-400 transition-all"></i>
+                    <span>Kuis Seru</span>
+                </a>
+                <!-- Menu Kontak -->
+                <a href="kontak.html" class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-all group">
+                    <i class="fa-solid fa-map-location-dot text-lg w-6 text-slate-500 group-hover:text-rose-400 transition-all"></i>
+                    <span>Lokasi & Kontak</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Footer Sidebar -->
+        <div class="border-t border-slate-800 pt-4 mt-6">
+            <p class="text-xs text-slate-500 text-center">© 2026 Tim KKN Desa</p>
+        </div>
+    </aside>
+
+    <!-- BACKDROP BACKGROUND -->
+    <div id="backdrop" class="bg-black/40 fixed inset-0 z-30 hidden md:hidden transition-all"></div>
+
+    <!-- KONTEN UTAMA (Kanan) -->
+    <main class="flex-grow p-6 md:p-12 max-w-6xl mx-auto w-full mt-14 md:mt-0">
+        
+        <!-- HEADER HALAMAN -->
+        <div class="mb-8 space-y-2">
+            <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">Kategori Kuning / Biru</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 flex items-center gap-3">
+                <i class="fa-solid fa-box-open text-amber-500"></i> Mengenal Sampah Anorganik
+            </h2>
+            <p class="text-slate-500 text-sm md:text-base">
+                Sampah anorganik adalah sampah yang berasal dari bahan non-hayati (bukan makhluk hidup) dan buatan manusia yang sangat sulit membusuk secara alami, bahkan butuh puluhan hingga ratusan tahun untuk terurai.
+            </p>
+        </div>
+
+        <!-- CONTOH SAMPAH ANORGANIK -->
+        <section class="bg-white border border-slate-100 p-6 rounded-2xl shadow-sm mb-12">
+            <h3 class="font-bold text-slate-800 text-lg mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-dumpster text-amber-500"></i> Contoh Sampah Anorganik di Rumah:
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="p-4 bg-amber-50/50 rounded-xl text-center space-y-2 border border-amber-100/30">
+                    <i class="fa-solid fa-bottle-water text-2xl text-amber-600"></i>
+                    <p class="text-xs font-semibold text-slate-700">Botol & Gelas Plastik</p>
+                </div>
+                <div class="p-4 bg-amber-50/50 rounded-xl text-center space-y-2 border border-amber-100/30">
+                    <i class="fa-solid fa-newspaper text-2xl text-amber-600"></i>
+                    <p class="text-xs font-semibold text-slate-700">Kertas, Kardus & Koran</p>
+                </div>
+                <div class="p-4 bg-amber-50/50 rounded-xl text-center space-y-2 border border-amber-100/30">
+                    <i class="fa-solid fa-prescription-bottle text-2xl text-amber-600"></i>
+                    <p class="text-xs font-semibold text-slate-700">Kaleng & Logam Bekas</p>
+                </div>
+                <div class="p-4 bg-amber-50/50 rounded-xl text-center space-y-2 border border-amber-100/30">
+                    <i class="fa-solid fa-wine-bottle text-2xl text-amber-600"></i>
+                    <p class="text-xs font-semibold text-slate-700">Botol Kaca & Beling</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANDUAN CARA MENGOLAH -->
+        <section class="space-y-6">
+            <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-recycle text-amber-500"></i> Strategi Mengolah Sampah Anorganik
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Metode 1: 3R Rumahan -->
+                <div id="card3R" class="opacity-0 translate-y-4 transition-all duration-700 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-blue-50 text-blue-700 rounded-xl flex items-center justify-center text-xl font-bold">1</div>
+                        <h4 class="font-bold text-slate-800 text-lg">Prinsip 3R (Mudah Dilakukan)</h4>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Langkah awal paling efektif mengurangi penumpukan sampah di tempat pembuangan akhir desa.
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-3 text-xs text-slate-600">
+                        <p>• <strong class="text-slate-700">Reduce (Mengurangi):</strong> Hindari pemakaian kantong kresek sekali pakai saat belanja di warung, gantilah dengan membawa tas belanja kain sendiri.</p>
+                        <p>• <strong class="text-slate-700">Reuse (Menggunakan Kembali):</strong> Manfaatkan kembali wadah atau botol plastik bekas untuk tempat minyak goreng, pot tanaman, atau wadah barang kecil.</p>
+                        <p>• <strong class="text-slate-700">Recycle (Mendaur Ulang):</strong> Kumpulkan koran, kardus, dan botol bersih lalu setorkan ke Bank Sampah desa agar diolah kembali dan menjadi uang.</p>
+                    </div>
+                </div>
+
+                <!-- Metode 2: Ecobrick -->
+                <div id="cardEcobrick" class="opacity-0 translate-y-4 transition-all duration-700 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-emerald-50 text-emerald-700 rounded-xl flex items-center justify-center text-xl font-bold">2</div>
+                        <h4 class="font-bold text-slate-800 text-lg">Membuat Ecobrick (Batu Bata Ramah Lingkungan)</h4>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Solusi cerdas memanfaatkan sampah plastik lembut (seperti bungkus kopi, jajanan, mie instan) agar tidak berceceran atau dibakar.
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2 text-xs text-slate-600">
+                        <p class="font-bold text-slate-700 mb-1">Cara Membuat:</p>
+                        <p><strong>1.</strong> Siapkan botol plastik bekas ukuran 600 ml (cuci bersih dan keringkan).</p>
+                        <p><strong>2.</strong> Kumpulkan sampah plastik lembut/kresek, potong kecil-kecil jika terlalu besar.</p>
+                        <p><strong>3.</strong> Masukkan plastik ke dalam botol, lalu padatkan menggunakan tongkat kayu kecil.</p>
+                        <p><strong>4.</strong> Isi penuh sampai botol menjadi keras dan padat (berat standar ±200 gram per botol).</p>
+                        <p><strong>5.</strong> Rangkai botol-botol tersebut menggunakan lem kaca untuk dibuat menjadi kursi kecil, meja, atau pembatas taman.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOMBOL NAVIGASI HALAMAN -->
+        <div class="mt-12 flex justify-between items-center border-t border-slate-200 pt-6">
+            <a href="organik.html" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-all">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Sampah Organik
+            </a>
+            <a href="kuis.html" class="inline-flex items-center gap-2 text-sm font-bold text-sky-600 hover:text-sky-700 transition-all">
+                Lanjut ke Kuis Seru <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- LOGIKA JAVASCRIPT -->
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('backdrop');
+        const menuIcon = document.getElementById('menuIcon');
+        const card3R = document.getElementById('card3R');
+        const cardEcobrick = document.getElementById('cardEcobrick');
+
+        // Fungsi Buka/Tutup Sidebar di HP
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                menuIcon.className = "fa-solid fa-bars text-xl";
+            } else {
+                menuIcon.className = "fa-solid fa-xmark text-xl";
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleSidebar);
+        backdrop.addEventListener('click', toggleSidebar);
+
+        // Animasi Masuk Kartu Panduan saat halaman dibuka
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                card3R.classList.remove('opacity-0', 'translate-y-4');
+                card3R.classList.add('opacity-100', 'translate-y-0');
+            }, 150);
+            
+            setTimeout(() => {
+                cardEcobrick.classList.remove('opacity-0', 'translate-y-4');
+                cardEcobrick.classList.add('opacity-100', 'translate-y-0');
+            }, 300);
+        });
+    </script>
+</body>
+</html>
